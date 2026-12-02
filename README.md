@@ -253,12 +253,16 @@ mkdocs serve
 If you use QuadML in your research, please cite:
 
 ```bibtex
-@article{quadml2026,
-  title   = {QuadML: A General-Purpose, Open-Source Executable Machine Learning Framework for Supervised and Unsupervised Learning},
-  author  = {Mirzakhani, Hamed and Baj, Giovanni and Mohammadi Kazaj, Pooya, and Chaimae Bahou,
-             Hashemi Gheinani, Ali and Gräni, Christoph and Shiri, Isaac},
-  year    = {2026},
-  note    = {}
+@misc{quadml2026,
+  title         = {QuadML: A General-Purpose, Open-Source Executable Machine Learning Framework for Tabular Data},
+  author        = {Mirzakhani, Hamed and Baj, Giovanni and Mohammadi Kazaj, Pooya and Bahou, Chaimae and
+                   Hashemi Gheinani, Ali and Gräni, Christoph and Shiri, Isaac},
+  year          = {2026},
+  eprint        = {2612.01423},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2612.01423},
+  url           = {https://arxiv.org/abs/2612.01423}
 }
 ```
 

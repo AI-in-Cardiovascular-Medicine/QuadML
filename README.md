@@ -1,5 +1,5 @@
 # QuadML
-QuadML: A General-Purpose, Open-Source Executable Machine Learning Framework For Supervised and Unsupervised Learning
+QuadML: A General-Purpose, Open-Source Executable Machine Learning Framework for Tabular Data
 ![QuadML](QuadML-V02.jpg)
 
 ## Overview

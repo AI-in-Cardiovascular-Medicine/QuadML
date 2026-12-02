@@ -1,0 +1,155 @@
+# QuadML — macOS dependency pin (Apple Silicon / arm64 wheels).
+# Install on Mac: pip install -r requirements-mac.txt
+# Windows/Linux continue to use requirements.txt (PyQt5==5.15.9 unchanged).
+#
+# Why a separate file:
+# - PyQt5==5.15.9 has no macOS arm64 wheel; pip falls back to sdist and fails
+#   without qmake. PyQt5==5.15.11 ships arm64 wheels.
+# - Keep this file in sync with requirements.txt except for the PyQt5 line.
+#   Pin constants live in src/shared/app/mac_modifications.py.
+#
+# Note: create and use a project venv (not Anaconda base):
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements-mac.txt
+#   python src/verify_quadml_bundle.py
+#
+# Compatibility notes (Interpretability + Survival):
+# - Pin scikit-learn==1.5.2 because scikit-survival 0.23.1 requires scikit-learn<1.6.
+# - Permutation Importance uses sklearn.inspection (not eli5). Do not install eli5:
+#   eli5>=0.14 requires scikit-learn>=1.6 and conflicts with scikit-survival.
+# - shap 0.48 works with this stack.
+# - survshap 0.4.2 requires shap>0.41 and scikit-survival>=0.17.2 (satisfied below).
+# - hdbscan is pinned to 0.8.40, not the latest 0.8.44+: those declare
+#   scikit-learn>=1.6, conflicting with the 1.5.2 pin above. 0.8.40 only
+#   requires scikit-learn>=0.20 and provides the same validity_index (DBCV).
+#
+# Parallel / packaging notes (efficiency path):
+# - Frozen outer search uses Solution O (shared.search.outer_pool + QUADML_ROLE workers)
+#   with joblib/loky only as fallback. No extra third-party packages beyond joblib.
+# - cloudpickle is pulled via joblib; keep the explicit pin below for freeze stability.
+# - Search Budget / Random Search n_iter / adaptive outer throttle are in-app
+#   (shared.search.parallel_config + HyperparameterTuningGUI); no new pip deps.
+# - Per-combo metrics JSON (shared.search.combo_results_store) uses stdlib + pandas only.
+# - Frozen entry (quadml_entry / worker_entry) forces UTF-8 stdio so Windows
+#   charmap/cp1252 consoles do not crash on non-ASCII print symbols.
+# - Live Progress/Results across task switches and target-column name
+#   preservation are in-app (main_window + shared.data.data_clean / data_reading /
+#   ResultsGUI); no new pip deps.
+# - Clustering Genie uses genieclust==1.1.5 (pinned above for numpy 1.26 /
+#   Windows wheels). Diagnostics / dendrogram / GMM BIC-AIC use sklearn+scipy.
+# - Survival Compare Pipelines / Side-by-Side charts and imputation / Parameter
+#   Tuning UX updates are in-app; no additional pip packages.
+# - Failed_Combinations reporting (shared.search.search_failures), Clustering pipeline
+#   step cache, Class/Reg FS speedups, SHAP Train/Test split cache, and lighter
+#   Matrix Completion grids are in-app (stdlib + existing sklearn/joblib/shap).
+# - Flexible layouts (shared.gui.gui_layout / gui_theme), File Selection Data
+#   Description (CSV/Excel via pandas + openpyxl), and matplotlib Qt5Agg-before-
+#   pyplot startup-flash fixes are in-app; no additional pip packages.
+# - Interpretability optional external hold-out and SHAP φ-vs-feature plots
+#   reuse shap/pandas/joblib. Survival RSF/EST large-pkl warnings, bounded
+#   tree-depth grids, Stop Procedure .pipeline_cache cleanup, and Rebuild
+#   Results guidance are in-app (sksurv + joblib Memory already pinned).
+# - Search/worker Agg matplotlib backend and GUI startup/reparent flash fixes
+#   are in-app (quadml_entry / main_window); no additional pip packages.
+# - Native SurvSHAP(t) lives in survival_analysis/survshap_explainer.py and is
+#   driven by survival_interpretability (survshap 0.4.2 + shap already pinned).
+# - Frozen SurvSHAP Parallel(loky) calls configure_frozen_worker_executable()
+#   (same as ML search) so workers use QuadML_Worker.exe, not QuadML.exe.
+# - Search-end hang fix (slim IPC payloads in SEARCH_*) is in-app; no new deps.
+# - Taskbar icon uses the same BMP QuadML.ico as desktop (build_quadml_icon.py);
+#   Pillow is a dev/build helper only (already pulled via scikit-image).
+# - Boruta is shared.pipeline.feature_selector.BorutaSelector, which wraps the boruta PyPI
+#   package (BorutaPy); boruta==0.4.3 below is required.
+# - Random Search n_iter distributions use scipy.stats (loguniform/randint/uniform)
+#   in SEARCH_* / model GUIs; scipy is already pinned.
+# - Multiclass class-label / ROC-compare clarity and Survival Compare checklist
+#   UX are in-app (main_window + Visualization / Interpretability); no new deps.
+# - Windows .exe: pip install -r requirements.txt (includes PyInstaller), then
+#   src\build_windows.ps1 (needs Inno Setup 6+ for QuadML_Setup_*.exe).
+
+# --- GUI (frontend) ---
+PyQt5==5.15.11
+
+# --- Core data & machine learning (backend) ---
+numpy==1.26.4
+pandas==2.3.0
+scipy==1.13.1
+scikit-learn==1.5.2
+imbalanced-learn==0.12.4
+joblib==1.5.1
+threadpoolctl==3.6.0
+# Clustering: Genie (MST + Gini size correction). Pin 1.1.5 for numpy==1.26.4 /
+# Windows wheels; 1.2+ may need numpy 2.x or MSVC to build from source.
+genieclust==1.1.5
+
+
+# --- Visualization ---
+matplotlib==3.9.4
+seaborn==0.13.2
+pillow==10.4.0
+umap-learn==0.5.6
+# UMAP neighbor graph (lazy import in clustering_visualization). Pin to the
+# working freeze stack; umap-learn 0.5.6 accepts pynndescent>=0.5.
+pynndescent==0.6.0
+hdbscan==0.8.40
+# DBCV (hdbscan.validity.validity_index) for density-based clustering selection
+# scoring. See the scikit-learn==1.5.2 compatibility note above.
+
+# --- Imputation ---
+fancyimpute==0.7.0
+
+# --- Feature selection (Boruta) ---
+boruta==0.4.3
+
+# --- Data I/O (Excel + Word analysis export) ---
+openpyxl==3.1.5
+python-docx==1.1.2
+
+# --- Gradient boosting (classification & regression) ---
+xgboost==2.1.4
+
+# --- Interpretability (SHAP, LIME, PDP, ICE, etc.) ---
+shap==0.48.0
+lime==0.2.0.1
+# lime requires scikit-image
+scikit-image==0.22.0
+cloudpickle==3.1.1
+jinja2==3.1.6
+# shap / umap-learn runtime pins
+numba==0.60.0
+llvmlite==0.43.0
+slicer==0.0.8
+
+# --- Survival analysis ---
+lifelines==0.30.0
+scikit-survival==0.23.1
+# LOWESS smoothing for survival calibration curves / ICI (survival_metrics)
+statsmodels==0.14.6
+# Austin Cox+RCS ICI / smooth calibration formulas (survival_metrics; also a statsmodels dep)
+patsy==1.0.2
+
+# --- Survival interpretability: native SurvSHAP(t) (MIT-licensed) ---
+# Powers the "Native" SurvSHAP plots in Survival Analysis > Interpretability.
+# Note: native SurvivalLIME is implemented from scratch in survival_interpretability.py
+# (local weighted-Cox regression, numpy/scipy only) to avoid the GPLv3 license of the
+# only available SurvLIME package (survlimepy) — see docstring of
+# run_survival_lime_native_explainer for details.
+survshap==0.4.2
+
+# --- Optional: DeepSurv (PyCox + PyTorch) ---
+torch==2.8.0
+pycox==0.3.0
+torchtuples==0.2.2
+
+# --- Utilities ---
+tqdm==4.67.1
+loguru==0.7.3
+psutil==7.0.0
+
+# --- Dev / tests (optional) ---
+pytest==8.4.2
+
+# --- Packaging (macOS .app; Windows uses requirements.txt + Inno) ---
+# Required to freeze src/QuadML_mac.spec (CI: build-macos-app.yml).
+pyinstaller==6.21.0

@@ -1,0 +1,246 @@
+{
+  "phase": 0,
+  "purpose": "Baseline before fixing silent FS fallbacks (Survival only). No Classification/Regression/Clustering code touched.",
+  "seed": 42,
+  "datasets": {
+    "whas500_sparse_events": {
+      "n_rows": 500,
+      "n_features": 6,
+      "event_rate": 0.08,
+      "n_events": 40,
+      "role": "sparse_events"
+    },
+    "breast_cancer": {
+      "n_rows": 198,
+      "n_features": 78,
+      "event_rate": 0.2576,
+      "n_events": 51,
+      "role": "moderate_low"
+    },
+    "whas500": {
+      "n_rows": 500,
+      "n_features": 6,
+      "event_rate": 0.43,
+      "n_events": 215,
+      "role": "normal"
+    }
+  },
+  "runs": [
+    {
+      "method": "Select K Best",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "sysbp"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7617703112867933,
+      "cox_status": "ok",
+      "elapsed_s": 0.57,
+      "error": null,
+      "oddities": [],
+      "skb_n_neg_inf_scores": 0,
+      "skb_n_scores": 6,
+      "dataset": "whas500_sparse_events",
+      "event_rate": 0.08
+    },
+    {
+      "method": "Lasso",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age"
+      ],
+      "n_selected": 1,
+      "cox_cindex_on_selected": 0.7247476529964001,
+      "cox_status": "ok",
+      "elapsed_s": 0.905,
+      "error": null,
+      "oddities": [
+        "kept_fewer_than_k (1<5)"
+      ],
+      "chosen_alpha": 0.552332335645377,
+      "dataset": "whas500_sparse_events",
+      "event_rate": 0.08
+    },
+    {
+      "method": "Sequential Forward Selection",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "sysbp"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7617703112867933,
+      "cox_status": "ok",
+      "elapsed_s": 3.722,
+      "error": null,
+      "oddities": [],
+      "dataset": "whas500_sparse_events",
+      "event_rate": 0.08
+    },
+    {
+      "method": "Select K Best",
+      "n_features_request": 5,
+      "n_rows": 198,
+      "n_cols_in": 78,
+      "selected": [
+        "X202240_at",
+        "X203306_s_at",
+        "X204014_at",
+        "X218883_s_at",
+        "size"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7236460042923873,
+      "cox_status": "ok",
+      "elapsed_s": 1.362,
+      "error": null,
+      "oddities": [],
+      "skb_n_neg_inf_scores": 0,
+      "skb_n_scores": 78,
+      "dataset": "breast_cancer",
+      "event_rate": 0.2576
+    },
+    {
+      "method": "Lasso",
+      "n_features_request": 5,
+      "n_rows": 198,
+      "n_cols_in": 78,
+      "selected": [],
+      "n_selected": null,
+      "cox_cindex_on_selected": null,
+      "cox_status": null,
+      "elapsed_s": 8.67,
+      "error": "ArithmeticError: Numerical error, because weights are too large. Consider increasing alpha.",
+      "oddities": [
+        "exception"
+      ],
+      "dataset": "breast_cancer",
+      "event_rate": 0.2576
+    },
+    {
+      "method": "Sequential Forward Selection",
+      "n_features_request": 3,
+      "n_rows": 198,
+      "n_cols_in": 78,
+      "selected": [
+        "X203306_s_at",
+        "X203391_at",
+        "X218883_s_at"
+      ],
+      "n_selected": 3,
+      "cox_cindex_on_selected": 0.7121575558641585,
+      "cox_status": "ok",
+      "elapsed_s": 16.7,
+      "error": null,
+      "oddities": [],
+      "dataset": "breast_cancer",
+      "event_rate": 0.2576
+    },
+    {
+      "method": "Select K Best",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "sysbp"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7580539993878828,
+      "cox_status": "ok",
+      "elapsed_s": 0.452,
+      "error": null,
+      "oddities": [],
+      "skb_n_neg_inf_scores": 0,
+      "skb_n_scores": 6,
+      "dataset": "whas500",
+      "event_rate": 0.43
+    },
+    {
+      "method": "Lasso",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "los"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7576414855819772,
+      "cox_status": "ok",
+      "elapsed_s": 1.337,
+      "error": null,
+      "oddities": [],
+      "chosen_alpha": 0.07383612151436096,
+      "dataset": "whas500",
+      "event_rate": 0.43
+    },
+    {
+      "method": "Sequential Forward Selection",
+      "n_features_request": 5,
+      "n_rows": 500,
+      "n_cols_in": 6,
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "los"
+      ],
+      "n_selected": 5,
+      "cox_cindex_on_selected": 0.7576414855819772,
+      "cox_status": "ok",
+      "elapsed_s": 5.459,
+      "error": null,
+      "oddities": [],
+      "dataset": "whas500",
+      "event_rate": 0.43
+    }
+  ],
+  "post_step3_lasso_rebaseline": {
+    "note": "Event-stratified alpha CV changes chosen alpha vs Phase 0 plain KFold; selection may differ.",
+    "whas500": {
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "sysbp"
+      ],
+      "alpha": 0.141611,
+      "cv_mode": "event_stratified",
+      "cv_n_splits": 5
+    },
+    "whas500_sparse_events": {
+      "selected": [
+        "age",
+        "bmi",
+        "diasbp",
+        "hr",
+        "los"
+      ],
+      "alpha": 0.014004,
+      "cv_mode": "event_stratified",
+      "cv_n_splits": 5
+    }
+  }
+}

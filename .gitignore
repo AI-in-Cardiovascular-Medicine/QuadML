@@ -1,0 +1,37 @@
+# Virtual environments
+.venv/
+.venv1/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# PyInstaller / packaging outputs
+src/build/
+src/dist/
+src/installer/
+
+# IDE (optional)
+.vscode/
+
+# Local/runtime artifacts
+SHAP_VALUES.npy
+
+# MkDocs build output
+site/
+
+# Survival test byproducts: tests that run with output_folder='.' write these
+# descriptive KM/NA plots and combo results into src/ itself (see
+# tests/test_survival_descriptive_pipeline_labels.py, now fixed to use tmp_path).
+src/Kaplan-Meier/
+src/Nelson-Aalen/
+src/combo_results/
+src/tests/survival_outcome_cache.npz
+
+dist
+build
+
+# Windows build output (src/build_windows.ps1)
+src/QuadML_Installation_file/

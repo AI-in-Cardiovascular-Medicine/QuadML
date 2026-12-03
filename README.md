@@ -36,7 +36,7 @@ QuadML runs **entirely on your own computer**, so sensitive data never has to le
 | **Scaling** | Standard, Min-Max, Max-Abs, Robust, Normalizer, Quantile, Power (Yeo-Johnson/Box-Cox), or none |
 | **Feature selection** | Filter, wrapper, and embedded methods (Select K Best, Select Percentile, Mutual Information, Variance Threshold, RFE, SFS/SBS, Select-from-Model, tree-based, LASSO/Cox-LASSO, Boruta-style), plus clustering-specific selectors (correlation thresholding, feature agglomeration, Laplacian score) |
 | **Dimensionality reduction** | PCA, ICA, Kernel PCA, LDA (classification) |
-| **Hyperparameter search** | Grid or randomized search with fast / balanced / thorough budget profiles; shuffle-split, k-fold, stratified k-fold, or leave-one-out cross-validation; class-imbalance handling with class weights or SMOTE |
+| **Hyperparameter search** | Grid or randomized search with fast / balanced / thorough budget profiles; shuffle-split, k-fold, or stratified k-fold, cross-validation; class-imbalance handling with class weights or SMOTE |
 | **Evaluation** | Task-appropriate metrics on training, test, and external data, with optional bootstrap confidence intervals |
 | **Interpretability** | SHAP, Kernel SHAP, LIME, permutation importance, PDP/ICE; for survival, SurvSHAP(t), SurvLIME, and Cox/AFT coefficient views |
 | **Visualization** | Publication-ready figures, cross-pipeline comparison charts, and a plot analyzer that explains each figure in plain language |

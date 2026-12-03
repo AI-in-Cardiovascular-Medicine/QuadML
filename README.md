@@ -271,7 +271,7 @@ If you use QuadML in your research, please cite:
 ## License
 
 QuadML is released under the **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE.md)** license.
-It is free for academic and other **non-commercial** use with attribution. For commercial licensing, please [contact us](#contact).
+It is free for academic and other **non-commercial** use with attribution. For commercial licensing, please [contact us](contact@ai-cvm.org).
 
 ---
 
